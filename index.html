@@ -229,6 +229,20 @@ body.ui-nao-admin .admin-only{display:none !important}
 .auth-err{font-size:12px;color:var(--red);margin:-4px 0 12px;display:none;line-height:1.5}
 .auth-switch{text-align:center;font-size:12px;color:var(--gray);margin-top:14px}
 .auth-switch a{color:var(--red);font-weight:700;cursor:pointer;text-decoration:none}
+/* Acessos e Perfis — convite e situação de cada conta */
+.ac-form{border:1px solid var(--bdr);border-radius:10px;padding:14px 14px 4px;margin-bottom:16px;background:var(--bg)}
+.ac-form .md-inp{background:var(--white)}
+.ac-sec{font-size:10px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.8px;margin:0 0 8px}
+.ac-lista{max-height:46vh;overflow-y:auto;margin-bottom:12px}
+.ac-item{padding:10px 0;border-bottom:1px solid var(--bdr)}
+.ac-nome{font-size:13px;font-weight:700;color:var(--black);overflow-wrap:anywhere}
+.ac-mail{font-size:12px;color:var(--gray);overflow-wrap:anywhere}
+.ac-st{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin:5px 0 7px}
+.ac-st.ok{background:rgba(34,197,94,.13);color:#15803d}
+.ac-st.pend{background:rgba(245,158,11,.16);color:#b45309}
+.ac-st.nada{background:rgba(20,20,22,.07);color:var(--gray)}
+.ac-acts{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.ac-acts .btn-g{font-size:11px;padding:3px 8px}
 
 /* ── Pendências / atendimento ── */
 .pd-gr{margin-bottom:16px}
@@ -1162,7 +1176,7 @@ body{background:var(--bg);color:var(--ink);font-feature-settings:"ss01"}
     <input class="md-inp" type="email" id="auth-email" placeholder="seu@email.com" autocomplete="username"/>
     <input class="md-inp" type="password" id="auth-senha" placeholder="Senha" autocomplete="current-password"/>
     <button class="btn btn-r" id="auth-btn" style="width:100%;padding:13px;font-size:14px;justify-content:center" onclick="authSubmit()">Entrar</button>
-    <div class="auth-switch" id="auth-switch">Não tem conta? <a onclick="authAlternarModo()">Criar conta</a></div>
+    <div class="auth-switch">Ainda não tem acesso? Peça um convite ao administrador — o link para criar sua senha chega por e-mail.</div>
     <div class="auth-switch"><a onclick="authUsarSemNuvem()">Usar sem nuvem (só neste dispositivo)</a></div>
   </div>
 </div>
@@ -1186,7 +1200,6 @@ var SB_BUCKET = 'fotos-relatorios';
 var FOTO_PREFIXO = 'sbfoto:';
 var sbReady = false; /* true após login concluído */
 var SB_SESSION = null; /* {access_token, refresh_token, expires_at, email} */
-var authModo = 'login'; /* 'login' | 'signup' */
 var LOGO_URI = 'data:image/png;base64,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';
 
 /* ══ ESTADO ════════════════════════════════════════════════════ */
@@ -1406,20 +1419,6 @@ function sbVerificarAutorizacao() {
     .catch(function() { return null; /* erro de rede: não bloqueia */ });
 }
 
-function authSetModo(modo) {
-  authModo = modo;
-  document.getElementById('auth-ttl').textContent = modo === 'login' ? 'Entrar' : 'Criar conta';
-  document.getElementById('auth-txt').textContent = modo === 'login'
-    ? 'Acesse com seu e-mail e senha para sincronizar os relatórios com a nuvem.'
-    : 'Crie sua conta. Seu e-mail precisa estar liberado pelo administrador para ver os relatórios.';
-  document.getElementById('auth-btn').textContent = modo === 'login' ? 'Entrar' : 'Criar conta';
-  document.getElementById('auth-switch').innerHTML = modo === 'login'
-    ? 'Não tem conta? <a onclick="authAlternarModo()">Criar conta</a>'
-    : 'Já tem conta? <a onclick="authAlternarModo()">Entrar</a>';
-  document.getElementById('auth-err').style.display = 'none';
-}
-function authAlternarModo() { authSetModo(authModo === 'login' ? 'signup' : 'login'); }
-
 function authErro(msg) {
   var el = document.getElementById('auth-err');
   el.textContent = msg;
@@ -1434,20 +1433,17 @@ function authSubmit() {
   btn.disabled = true;
   var textoOriginal = btn.textContent;
   btn.textContent = 'Aguarde...';
-  var endpoint = authModo === 'login' ? '/auth/v1/token?grant_type=password' : '/auth/v1/signup';
-  fetch(SB_URL + endpoint, { method: 'POST', headers: sbAuthHeaders(), body: JSON.stringify({ email: email, password: senha }) })
+  /* Só login: contas novas são criadas por convite do administrador
+     (Acessos e Perfis → api/convidar.js), não mais por cadastro aberto. */
+  fetch(SB_URL + '/auth/v1/token?grant_type=password', { method: 'POST', headers: sbAuthHeaders(), body: JSON.stringify({ email: email, password: senha }) })
     .then(function(r) { return r.json().then(function(j) { return { ok: r.ok, body: j }; }); })
     .then(function(res) {
       btn.disabled = false; btn.textContent = textoOriginal;
       if (!res.ok) {
         var msg = (res.body && (res.body.error_description || res.body.msg || res.body.message)) || 'Falha ao autenticar.';
-        if (/already registered|already exists|user_repeated_signup/i.test(msg)) msg = 'Este e-mail já tem conta — clique em "Entrar".';
+        if (/invalid login credentials/i.test(msg)) msg = 'E-mail ou senha incorretos. Se você recebeu um convite, use primeiro o link do e-mail para criar sua senha.';
+        else if (/email not confirmed/i.test(msg)) msg = 'Seu acesso ainda não foi ativado. Abra o link do convite que chegou por e-mail (ou peça ao administrador para reenviar).';
         authErro(msg);
-        return;
-      }
-      if (authModo === 'signup' && !res.body.access_token) {
-        authErro('Conta criada! Confirme seu e-mail (se necessário) e depois faça login.');
-        authSetModo('login');
         return;
       }
       sbSalvarSessao(res.body);
@@ -2613,62 +2609,133 @@ var ROLE_LBL = { admin: 'Administrador', editor: 'Editor', visualizador: 'Visual
 function abrirAcessos() {
   if (!sbEnabled()) { toast('Conecte-se e faça login na nuvem primeiro', '⚠'); return; }
   if (!ehAdmin()) { toast('Só administradores gerenciam acessos e perfis', '⚠'); return; }
+  var roleOpts = '';
+  ['visualizador', 'editor', 'admin'].forEach(function(k) { roleOpts += '<option value="' + k + '">' + ROLE_LBL[k] + '</option>'; });
   document.getElementById('modal-body').innerHTML = '<div class="md-ttl">Acessos e Perfis</div>'
-    + '<p class="md-txt">Só os e-mails desta lista conseguem entrar. O perfil define o que cada um pode fazer: <strong>Visualizador</strong> só vê e imprime; <strong>Editor</strong> cria, edita e exclui relatórios; <strong>Administrador</strong> faz tudo isso e também gerencia os acessos. "Usar IA" é independente do perfil.</p>'
-    + '<div id="acessos-lista" class="md-note" style="margin-bottom:12px">Carregando...</div>'
-    + '<input class="md-inp" type="email" id="acesso-novo-email" placeholder="novo@email.com"/>'
-    + '<div class="md-btns"><button class="btn btn-r" style="flex:1;padding:13px;font-size:14px" onclick="adicionarAcesso()">Adicionar</button><button class="btn btn-o" style="padding:13px 16px" onclick="fecharModal()">Fechar</button></div>';
+    + '<p class="md-txt">Novos usuários entram só por convite: a pessoa recebe um e-mail com o link para criar a própria senha. <strong>Visualizador</strong> só vê e imprime; <strong>Editor</strong> cria, edita e exclui relatórios; <strong>Administrador</strong> faz tudo isso e também gerencia os acessos. "Usar IA" é independente do perfil.</p>'
+    + '<div class="ac-form"><div class="ac-sec">Convidar novo usuário</div>'
+    + '<input class="md-inp" id="acesso-novo-nome" placeholder="Nome (ex.: Maria Souza)" autocomplete="off"/>'
+    + '<input class="md-inp" type="email" id="acesso-novo-email" placeholder="email@empresa.com" autocomplete="off" onkeydown="if(event.key===\'Enter\')convidarUsuario()"/>'
+    + '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px">'
+    + '<select class="sort-sel" id="acesso-novo-role" style="flex:1;min-width:150px">' + roleOpts + '</select>'
+    + '<label style="display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gray);cursor:pointer"><input type="checkbox" id="acesso-novo-ia"/> Usar IA</label>'
+    + '</div>'
+    + '<button class="btn btn-r" id="acesso-convidar-btn" style="width:100%;padding:13px;font-size:14px;justify-content:center;margin-bottom:10px" onclick="convidarUsuario()">Enviar convite</button>'
+    + '</div>'
+    + '<div class="ac-sec">Quem tem acesso</div>'
+    + '<div id="acessos-lista" class="ac-lista md-note">Carregando...</div>'
+    + '<div class="md-btns"><button class="btn btn-o" style="flex:1;padding:13px 16px" onclick="fecharModal()">Fechar</button></div>';
   document.getElementById('modal').style.display = 'flex';
   carregarAcessos();
 }
 
+/* Situação da conta no Supabase Auth (vem da RPC listar_acessos) */
+function statusAcesso(u) {
+  var dt = function(v) { return v ? fmtData(new Date(v), true) : ''; };
+  if (!u.tem_conta) return { cls: 'nada', txt: 'Sem conta · convite não enviado', convite: 'Enviar convite' };
+  if (!u.confirmado_em) return { cls: 'pend', txt: u.convidado_em ? 'Convite pendente · enviado em ' + dt(u.convidado_em) : 'Cadastro não confirmado', convite: 'Reenviar convite' };
+  if (u.ultimo_acesso_em) return { cls: 'ok', txt: 'Ativo · último acesso em ' + dt(u.ultimo_acesso_em), reset: true };
+  return { cls: 'nada', txt: 'Conta criada · ainda não entrou', reset: true };
+}
+
 function carregarAcessos() {
-  fetch(SB_URL + '/rest/v1/usuarios_autorizados?select=email,role,pode_usar_ia,criado_em&order=criado_em.asc', { headers: sbHeaders() })
-    .then(function(r) { return r.json(); })
+  fetch(SB_URL + '/rest/v1/rpc/listar_acessos', { method: 'POST', headers: sbHeaders(), body: '{}' })
+    .then(function(r) { return r.json().then(function(j) { if (!r.ok) throw new Error((j && (j.message || j.msg)) || 'Falha'); return j; }); })
     .then(function(data) {
       var el = document.getElementById('acessos-lista');
       if (!el) return;
-      if (!Array.isArray(data) || data.length === 0) { el.innerHTML = 'Nenhum e-mail cadastrado ainda.'; return; }
+      el.classList.remove('md-note');
+      if (!Array.isArray(data) || data.length === 0) { el.innerHTML = '<div class="md-note">Ninguém cadastrado ainda.</div>'; return; }
       el.innerHTML = data.map(function(u) {
         var proprio = u.email.toLowerCase() === (SB_SESSION.email || '').toLowerCase();
         var emailAttr = escH(u.email).replace(/'/g, "\\'");
+        var st = statusAcesso(u);
         var roleOpts = '';
         for (var k in ROLE_LBL) {
           if (ROLE_LBL.hasOwnProperty(k)) roleOpts += '<option value="' + k + '"' + (k === u.role ? ' selected' : '') + '>' + ROLE_LBL[k] + '</option>';
         }
-        return '<div style="padding:8px 0;border-bottom:1px solid var(--bdr)">'
-          + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">'
-          + '<span style="font-size:13px;font-weight:600">' + escH(u.email) + (proprio ? ' (você)' : '') + '</span>'
-          + (proprio ? '' : '<div style="display:flex;gap:4px">'
-              + '<button class="btn-g" style="font-size:11px;padding:3px 8px" onclick="resetarSenha(\'' + emailAttr + '\')">Resetar senha</button>'
-              + '<button class="btn-g" style="color:var(--red);font-size:11px;padding:3px 8px" onclick="removerAcesso(\'' + emailAttr + '\')">Remover</button>'
-              + '</div>')
-          + '</div>'
+        var acoes = '';
+        if (!proprio) {
+          if (st.convite) acoes += '<button class="btn-g" onclick="reenviarConvite(\'' + emailAttr + '\',this)">' + st.convite + '</button>';
+          if (st.reset) acoes += '<button class="btn-g" onclick="resetarSenha(\'' + emailAttr + '\')">Resetar senha</button>';
+          acoes += '<button class="btn-g" style="color:var(--red)" onclick="removerAcesso(\'' + emailAttr + '\')">Remover</button>';
+        }
+        return '<div class="ac-item">'
+          + '<div class="ac-nome">' + escH(u.nome || u.email) + (proprio ? ' (você)' : '') + '</div>'
+          + (u.nome ? '<div class="ac-mail">' + escH(u.email) + '</div>' : '')
+          + '<span class="ac-st ' + st.cls + '">' + st.txt + '</span>'
           + '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'
           + '<select class="sort-sel" style="font-size:12px;padding:6px 8px" onchange="alterarPerfil(\'' + emailAttr + '\',this.value)"' + (proprio ? ' disabled title="Não é possível alterar seu próprio perfil"' : '') + '>' + roleOpts + '</select>'
           + '<label style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--gray);cursor:pointer">'
           + '<input type="checkbox" ' + (u.pode_usar_ia ? 'checked' : '') + ' onchange="alterarIA(\'' + emailAttr + '\',this.checked)"/> Usar IA'
-          + '</label>'
-          + '</div></div>';
+          + '</label></div>'
+          + (acoes ? '<div class="ac-acts">' + acoes + '</div>' : '')
+          + '</div>';
       }).join('');
     })
-    .catch(function() { var el = document.getElementById('acessos-lista'); if (el) el.innerHTML = 'Erro ao carregar.'; });
+    .catch(function(e) { var el = document.getElementById('acessos-lista'); if (el) el.innerHTML = 'Erro ao carregar: ' + escH(e.message); });
 }
 
-function adicionarAcesso() {
-  var inp = document.getElementById('acesso-novo-email');
-  var email = (inp.value || '').trim().toLowerCase();
-  if (!email || email.indexOf('@') < 0) { toast('Informe um e-mail válido', '⚠'); return; }
-  fetch(SB_URL + '/rest/v1/usuarios_autorizados', {
-    method: 'POST',
-    headers: Object.assign({}, sbHeaders(), { 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
-    body: JSON.stringify([{ email: email, criado_por: SB_SESSION.email }])
+/* Chama api/convidar.js (Vercel) — a service role key do Supabase fica só no
+   servidor; a função confere de novo se quem pediu é administrador. */
+function chamarApiConvite(dados) {
+  return sbSessaoOk().then(function(ok) {
+    if (!ok) throw new Error('Sessão expirada. Faça login novamente.');
+    dados.redirect_to = location.origin + location.pathname;
+    return fetch('/api/convidar', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + SB_SESSION.access_token },
+      body: JSON.stringify(dados)
+    });
   }).then(function(r) {
-    if (!r.ok) return r.json().catch(function(){return {};}).then(function(j) { throw new Error((j && (j.message || j.msg)) || 'Falha ao adicionar'); });
-    inp.value = '';
-    toast('E-mail liberado como Editor!', 'o', true);
-    carregarAcessos();
-  }).catch(function(e) { toast('Erro: ' + e.message, '✗'); });
+    return r.json().catch(function() { return null; }).then(function(j) {
+      if (!j) throw new Error('Serviço de convites indisponível (a função /api/convidar só roda no app publicado na Vercel).');
+      return { ok: r.ok, status: r.status, body: j };
+    });
+  });
+}
+
+function convidarUsuario() {
+  var nome = (document.getElementById('acesso-novo-nome').value || '').trim();
+  var inpEmail = document.getElementById('acesso-novo-email');
+  var email = (inpEmail.value || '').trim().toLowerCase();
+  var role = document.getElementById('acesso-novo-role').value;
+  var ia = document.getElementById('acesso-novo-ia').checked;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { toast('Informe um e-mail válido', '⚠'); inpEmail.focus(); return; }
+  var btn = document.getElementById('acesso-convidar-btn');
+  btn.disabled = true; btn.textContent = 'Enviando...';
+  var fim = function() { btn.disabled = false; btn.textContent = 'Enviar convite'; };
+  chamarApiConvite({ acao: 'convidar', email: email, nome: nome, role: role, pode_usar_ia: ia })
+    .then(function(res) {
+      fim();
+      if (res.status === 409) {
+        toast(email + ' já tem acesso como ' + (ROLE_LBL[res.body.role] || res.body.role || 'usuário') + ' — ajuste o perfil na lista abaixo.', '⚠', true);
+        return;
+      }
+      if (!res.ok) throw new Error((res.body.error && res.body.error.message) || 'Falha ao enviar convite');
+      document.getElementById('acesso-novo-nome').value = '';
+      inpEmail.value = '';
+      document.getElementById('acesso-novo-role').value = 'visualizador';
+      document.getElementById('acesso-novo-ia').checked = false;
+      toast(res.body.status === 'ja_tem_conta'
+        ? 'Acesso liberado como ' + ROLE_LBL[role] + '. ' + email + ' já tinha conta e pode entrar com a senha dela.'
+        : 'Convite enviado para ' + email + ' como ' + ROLE_LBL[role] + '.', 'o', true);
+      carregarAcessos();
+    })
+    .catch(function(e) { fim(); toast('Erro: ' + e.message, '✗', true); });
+}
+
+function reenviarConvite(email, btn) {
+  if (btn) btn.disabled = true;
+  chamarApiConvite({ acao: 'reenviar', email: email })
+    .then(function(res) {
+      if (!res.ok) throw new Error((res.body.error && res.body.error.message) || 'Falha ao reenviar convite');
+      toast(res.body.status === 'ja_tem_conta'
+        ? email + ' já ativou a conta — se esqueceu a senha, use "Resetar senha".'
+        : 'Convite reenviado para ' + email, 'o', true);
+      carregarAcessos();
+    })
+    .catch(function(e) { if (btn) btn.disabled = false; toast('Erro: ' + e.message, '✗', true); });
 }
 
 function alterarPerfil(email, role) {
@@ -2897,44 +2964,87 @@ function alterarMinhaSenha() {
   }).catch(function(e) { toast('Erro: ' + e.message, '✗'); });
 }
 
-/* ── Link de "definir nova senha" recebido por e-mail (Supabase Auth
-   redireciona de volta pro app com o token no #hash da URL). Detectado
-   e tratado antes de qualquer lógica normal de login. ── */
+/* ── Links recebidos por e-mail (Supabase Auth redireciona de volta pro app
+   com o token no #hash da URL). Tratados antes de qualquer lógica normal de
+   login:
+   - type=recovery: "Resetar senha" — define a nova senha e volta ao login;
+   - type=invite:   convite do administrador — a pessoa cria a senha e já
+                    entra direto, sem precisar digitar tudo de novo;
+   - error=...:     link expirado ou já usado — avisa o que fazer. ── */
+function lerHashAuth() {
+  var params = {};
+  (location.hash || '').replace(/^#/, '').split('&').forEach(function(par) {
+    if (!par) return;
+    var kv = par.split('=');
+    params[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' '));
+  });
+  return params;
+}
+
 function verificarRecuperacaoSenha() {
   var hash = location.hash || '';
-  if (hash.indexOf('type=recovery') < 0) return false;
-  var params = {};
-  hash.replace(/^#/, '').split('&').forEach(function(par) {
-    var kv = par.split('=');
-    params[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || '');
-  });
-  var token = params.access_token;
-  if (!token) return false;
+  if (!/type=(recovery|invite)|error_code=/.test(hash)) return false;
+  var params = lerHashAuth();
   history.replaceState(null, '', location.pathname + location.search); /* tira o token da URL visível */
 
-  document.getElementById('modal-body').innerHTML = '<div class="md-ttl">Definir Nova Senha</div>'
-    + '<p class="md-txt">Escolha uma nova senha para sua conta.</p>'
-    + '<input class="md-inp" type="password" id="recovery-senha-nova" placeholder="Nova senha (mín. 6 caracteres)"/>'
-    + '<input class="md-inp" type="password" id="recovery-senha-conf" placeholder="Confirmar nova senha" style="margin-top:8px"/>'
-    + '<div class="md-btns" style="margin-top:12px"><button class="btn btn-r" style="flex:1;padding:13px" onclick="confirmarNovaSenha(\'' + token.replace(/'/g, "\\'") + '\')">Salvar nova senha</button></div>';
+  if (params.error_code || params.error) {
+    var msgLink = params.error_code === 'otp_expired'
+      ? 'Este link expirou ou já foi usado. Peça ao administrador para reenviar o convite (ou use "Resetar senha").'
+      : 'Não foi possível usar o link do e-mail: ' + (params.error_description || params.error);
+    setTimeout(function() { authErro(msgLink); toast(msgLink, '⚠', true); }, 0);
+    return false; /* segue o boot normal (tela de login) */
+  }
+
+  var token = params.access_token;
+  if (!token) return false;
+  var convite = params.type === 'invite';
+  linkAuth = { token: token, refresh_token: params.refresh_token || '', expires_in: parseInt(params.expires_in, 10) || 3600, convite: convite };
+
+  document.getElementById('modal-body').innerHTML = '<div class="md-ttl">' + (convite ? 'Bem-vindo(a)! Crie sua senha' : 'Definir Nova Senha') + '</div>'
+    + '<p class="md-txt">' + (convite ? 'Você foi convidado(a) para o app de vistorias da ROCONTEC. Escolha uma senha para entrar.' : 'Escolha uma nova senha para sua conta.') + '</p>'
+    + '<input class="md-inp" type="password" id="recovery-senha-nova" placeholder="Nova senha (mín. 6 caracteres)" autocomplete="new-password"/>'
+    + '<input class="md-inp" type="password" id="recovery-senha-conf" placeholder="Confirmar nova senha" style="margin-top:8px" autocomplete="new-password"/>'
+    + '<div class="md-btns" style="margin-top:12px"><button class="btn btn-r" id="recovery-btn" style="flex:1;padding:13px" onclick="confirmarNovaSenha()">' + (convite ? 'Criar senha e entrar' : 'Salvar nova senha') + '</button></div>';
   document.getElementById('modal').style.display = 'flex';
   return true;
 }
 
-function confirmarNovaSenha(token) {
+var linkAuth = null; /* token recebido pelo link do e-mail (só em memória) */
+
+function confirmarNovaSenha() {
+  if (!linkAuth) return;
   var nova = document.getElementById('recovery-senha-nova').value || '';
   var conf = document.getElementById('recovery-senha-conf').value || '';
   if (nova.length < 6) { toast('A senha precisa ter ao menos 6 caracteres', '⚠'); return; }
   if (nova !== conf) { toast('As senhas não coincidem', '⚠'); return; }
+  var btn = document.getElementById('recovery-btn');
+  if (btn) btn.disabled = true;
   fetch(SB_URL + '/auth/v1/user', {
     method: 'PUT',
-    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+    headers: { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + linkAuth.token, 'Content-Type': 'application/json' },
     body: JSON.stringify({ password: nova })
   }).then(function(r) {
-    if (!r.ok) return r.json().catch(function(){return {};}).then(function(j) { throw new Error((j.error_description || j.msg || j.message) || 'Falha ao definir senha'); });
+    return r.json().catch(function(){ return {}; }).then(function(j) {
+      if (!r.ok) throw new Error((j.error_description || j.msg || j.message) || 'Falha ao definir senha');
+      return j;
+    });
+  }).then(function(user) {
+    if (linkAuth.convite && linkAuth.refresh_token) {
+      /* Convite: a sessão do link já é válida — guarda e recarrega o app logado. */
+      sbSalvarSessao({ access_token: linkAuth.token, refresh_token: linkAuth.refresh_token, expires_in: linkAuth.expires_in, user: user });
+      linkAuth = null;
+      toast('Senha criada! Entrando...', '✓', true);
+      setTimeout(function() { location.reload(); }, 600);
+      return;
+    }
+    linkAuth = null;
     fecharModal();
     toast('Senha definida! Faça login com a nova senha.', '✓', true);
-  }).catch(function(e) { toast('Erro: ' + e.message, '✗'); });
+    setTimeout(function() { location.reload(); }, 1500); /* volta para a tela de login */
+  }).catch(function(e) {
+    if (btn) btn.disabled = false;
+    toast('Erro: ' + e.message, '✗', true);
+  });
 }
 
 /* ══ UTILS ══════════════════════════════════════════════════════ */
