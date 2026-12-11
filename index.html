@@ -203,6 +203,31 @@ body.ui-nao-admin .admin-only{display:none !important}
 .md-inp{width:100%;border:1.5px solid var(--bdr);border-radius:var(--r);padding:12px;font-size:16px;font-family:var(--ft);outline:none;background:var(--white);color:var(--black);margin-bottom:12px}
 .md-inp:focus{border-color:var(--red)}
 .md-btns{display:flex;gap:8px}
+/* Novo relatório: escolha da obra */
+.nr-modo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.nr-modo button,.nr-tp button{display:flex;flex-direction:column;gap:2px;text-align:left;padding:11px 12px;border:1.5px solid var(--bdr);border-radius:var(--r);background:var(--white);cursor:pointer;font-family:var(--ft);color:var(--black);min-height:44px;-webkit-tap-highlight-color:transparent}
+.nr-modo button b{font-size:14px}.nr-modo button small{font-size:11px;color:var(--gray);line-height:1.35}
+.nr-modo button[aria-pressed="true"]{border:2px solid var(--red);background:#fdf3f3}
+.nr-lbl{display:block;font-size:12px;font-weight:700;color:var(--gray);margin-bottom:6px}
+.nr-lista{max-height:min(38vh,280px);overflow-y:auto;display:flex;flex-direction:column;gap:6px;margin:-4px 0 14px;-webkit-overflow-scrolling:touch}
+.nr-ob{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:1.5px solid var(--bdr);border-radius:var(--r);background:var(--white);cursor:pointer;font-family:var(--ft);color:var(--black);min-height:48px;-webkit-tap-highlight-color:transparent}
+.nr-ob>.nr-ob-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.nr-ob>.vz-chip{flex-shrink:0}
+.nr-ob b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nr-ob small{font-size:11.5px;color:var(--gray)}
+.nr-ob[aria-pressed="true"]{border:2px solid var(--red);background:#fdf3f3}
+.nr-vazio{font-size:13px;color:var(--gray);padding:10px 2px}
+.nr-tp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+.nr-tp button{align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.nr-tp button[aria-pressed="true"]{border-color:var(--navy);background:var(--navy);color:var(--white)}
+.nr-aviso{font-size:12.5px;line-height:1.45;color:#7a4a00;background:#fff6e5;border:1px solid #f3d9a4;border-radius:var(--r);padding:9px 11px;margin:-4px 0 14px}
+.nr-aviso button{margin-top:6px}
+/* Faixa "continuação de obra" na Capa */
+.ed-cont{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--navy);color:var(--white);border-radius:14px;padding:14px 18px;margin-bottom:14px}
+.ed-cont>div{flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ed-cont .k{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#f3b9bb}
+.ed-cont span{font-size:14px;line-height:1.45}
+.ed-cont button{background:var(--white);color:var(--navy);border:none;border-radius:var(--r);padding:10px 14px;font-size:13px;font-weight:700;font-family:var(--ft);cursor:pointer;min-height:44px}
+.ed-cont.sim{background:#fff6e5;color:#7a4a00;border:1px solid #f3d9a4}.ed-cont.sim .k{color:#9a5b00}
+.ed-cont.sim button{background:var(--red);color:var(--white)}
 /* Bottom nav */
 .bnav{display:none;background:var(--white);border-top:1px solid var(--bdr);padding:6px 0 calc(6px + var(--sbot));position:fixed;bottom:0;left:0;right:0;z-index:20;justify-content:space-around}
 .bn-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;cursor:pointer;border:none;background:none;color:var(--gray);font-size:9px;font-weight:700;font-family:var(--ft);-webkit-tap-highlight-color:transparent;flex:1 1 0;min-width:0;text-transform:uppercase;letter-spacing:.3px}
@@ -943,7 +968,7 @@ body{background:var(--bg);color:var(--ink);font-feature-settings:"ss01"}
     <div class="sb-top">
       <div class="sb-logo"><img id="sb-logo-img" src="" alt="ROCONTEC"/></div>
     </div>
-    <button class="sb-new edit-only" onclick="novoRelatorio()">+ Novo Relatório</button>
+    <button class="sb-new edit-only" onclick="abrirNovoRelatorio()">+ Novo Relatório</button>
     <div class="sb-sec">
       <span class="sb-lbl">Menu</span>
       <button class="sb-btn on" id="sb-home" onclick="navegar('home')">
@@ -993,7 +1018,7 @@ body{background:var(--bg);color:var(--ink);font-feature-settings:"ss01"}
   <main id="main">
     <!-- HOME -->
     <div id="pg-home" class="pg on">
-      <div class="hdr"><span id="online-badge" style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:#dcfce7;color:#16a34a;border:1px solid rgba(22,163,74,.25);flex-shrink:0;letter-spacing:.3px">● Online</span><span class="hdr-ttl" style="margin-left:8px">Painel</span><div class="hdr-act"><button class="btn btn-r edit-only" onclick="novoRelatorio()">+ Novo Relatório</button></div></div>
+      <div class="hdr"><span id="online-badge" style="font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;background:#dcfce7;color:#16a34a;border:1px solid rgba(22,163,74,.25);flex-shrink:0;letter-spacing:.3px">● Online</span><span class="hdr-ttl" style="margin-left:8px">Painel</span><div class="hdr-act"><button class="btn btn-r edit-only" onclick="abrirNovoRelatorio()">+ Novo relatório</button></div></div>
       <div class="hm">
         <section class="hm-hero">
           <div id="home-hero"></div>
@@ -1007,17 +1032,17 @@ body{background:var(--bg);color:var(--ink);font-feature-settings:"ss01"}
     </div>
     <!-- VISITAS ORIENTATIVAS -->
     <div id="pg-visitas" class="pg">
-      <div class="hdr"><span class="hdr-ttl">Visitas orientativas</span><div class="hdr-act"><button class="btn btn-r edit-only" onclick="novoRelatorio()">+ Nova visita</button></div></div>
+      <div class="hdr"><span class="hdr-ttl">Visitas orientativas</span><div class="hdr-act"><button class="btn btn-r edit-only" onclick="abrirNovoRelatorio()">+ Nova visita</button></div></div>
       <div class="hm"><div id="visitas-body"></div></div>
     </div>
     <!-- OBRAS -->
     <div id="pg-obras" class="pg">
-      <div class="hdr"><span class="hdr-ttl">Obras</span><div class="hdr-act"><button class="btn btn-r edit-only" onclick="novoRelatorio()">+ Novo</button></div></div>
+      <div class="hdr"><span class="hdr-ttl">Obras</span><div class="hdr-act"><button class="btn btn-r edit-only" onclick="abrirNovoRelatorio()">+ Novo relatório</button></div></div>
       <div class="hm"><div id="obras-body"></div></div>
     </div>
     <!-- LIST -->
     <div id="pg-list" class="pg">
-      <div class="hdr"><span class="hdr-ttl" id="list-ttl">Relatórios</span><div class="hdr-act"><button class="btn btn-r edit-only" onclick="novoRelatorio()">+ Novo</button></div></div>
+      <div class="hdr"><span class="hdr-ttl" id="list-ttl">Relatórios</span><div class="hdr-act"><button class="btn btn-r edit-only" onclick="abrirNovoRelatorio()">+ Novo relatório</button></div></div>
       <div class="hm">
         <section class="hm-hero vs-hero"><div><div class="hm-eye hm-a"><i></i>Arquivo</div><h1 class="hm-ttl hm-a" style="--d:40ms">Relatórios</h1><p class="hm-lead hm-a" id="list-lead" style="--d:80ms"></p></div></section>
         <div id="list-filterbar" class="hm-a" style="--d:130ms"></div>
@@ -1030,6 +1055,7 @@ body{background:var(--bg);color:var(--ink);font-feature-settings:"ss01"}
         <button class="btn btn-g" onclick="voltarLista()" style="padding:7px 10px"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg></button>
         <div style="flex:1;min-width:0"><span class="hdr-ttl" id="ed-ttl" style="display:inline-block">Novo Relatório</span> <span id="ed-tipo" style="margin-left:6px"></span><span class="as-st edit-only" id="autosave-st" role="status" aria-live="polite"></span></div>
         <div class="hdr-act">
+          <button class="btn btn-o edit-only" id="ed-nova" onclick="novaVisitaDoEditor()" style="padding:8px 10px;display:none" title="Criar o próximo relatório desta obra">+ Nova visita</button>
           <button class="btn btn-o" onclick="gerarPDF()" style="padding:8px 10px"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg> PDF</button>
           <button class="btn btn-r edit-only" onclick="salvarRelatorio()"><svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17,21 17,13 7,13 7,21"/><polyline points="7,3 7,8 15,8"/></svg> Salvar</button>
         </div>
@@ -1044,6 +1070,7 @@ body{background:var(--bg);color:var(--ink);font-feature-settings:"ss01"}
       </div>
       <!-- CAPA -->
       <div id="pnl-capa" class="tab-pnl on" style="padding:16px">
+        <div id="ed-cont" role="status" aria-live="polite"></div>
         <div class="card">
           <div class="card-hdr"><span class="card-ttl">Tipo da vistoria orientativa <span class="req">*</span></span></div>
           <div class="card-body">
@@ -1058,7 +1085,7 @@ body{background:var(--bg);color:var(--ink);font-feature-settings:"ss01"}
         <div class="card">
           <div class="card-hdr"><span class="card-ttl">Identificação da Obra</span></div>
           <div class="card-body">
-            <div class="field"><label>Nome da Obra / Empreendimento <span class="req">*</span></label><input id="f-obra" placeholder="Ex: Torre Empresarial Alpha — São Paulo" oninput="atualizarPreview()"/></div>
+            <div class="field"><label>Nome da Obra / Empreendimento <span class="req">*</span></label><input id="f-obra" list="dl-obras" autocomplete="off" placeholder="Digite para buscar uma obra cadastrada ou informe uma nova" oninput="atualizarPreview()" onchange="aoMudarObra()"/><datalist id="dl-obras"></datalist></div>
             <div class="field"><label>Incorporadora</label><input id="f-cliente" placeholder="Ex: Incorporadora Beta S.A." oninput="atualizarPreview()"/></div>
             <div class="g2">
               <div class="field"><label>Data da Vistoria</label><input id="f-data" type="date" oninput="atualizarPreview()"/></div>
@@ -1159,7 +1186,7 @@ body{background:var(--bg);color:var(--ink);font-feature-settings:"ss01"}
     <button class="bn-btn" onclick="abrirConfigSb()"><span class="bn-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.3A7 7 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></span>Nuvem</button>
     <button class="bn-btn" onclick="abrirBackup()"><span class="bn-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg></span>Backup</button>
   </nav>
-  <button class="fab edit-only" onclick="novoRelatorio()">＋</button>
+  <button class="fab edit-only" aria-label="Novo relatório" onclick="abrirNovoRelatorio()">＋</button>
 </div>
 
 <div id="modal" style="display:none" class="ov" onclick="fecharModal(event)">
@@ -3719,7 +3746,7 @@ function atualizarPaineisAtivos() {
 }
 
 /* ── Ações por obra ── */
-function vzNovaVisita(i) { var o = vzObras[i]; if (o) novoRelatorioObra(o.nome, o.cliente || '', vzTipo !== 'todos' ? vzTipo : undefined); }
+function vzNovaVisita(i) { var o = vzObras[i]; if (!o) return; if (vzTipo !== 'todos') novoRelatorioObra(o.nome, o.cliente || '', vzTipo); else abrirNovoRelatorio(o.nome); }
 function vzEncerrar(i) {
   var o = vzObras[i];
   if (!o) return;
@@ -3768,7 +3795,8 @@ function homeBuscar(q) {
     h += '<div class="vz-rt">Obras</div>';
     for (var j = 0; j < vzBuscaObras.length; j++) {
       var o = vzBuscaObras[j];
-      h += '<div class="vz-vr" onclick="homeAbrirObra(' + j + ')"><div><b>' + escH(o.nome) + '</b><small>' + (o.cliente ? escH(o.cliente) + ' · ' : '') + pluralPt(o.visitas, 'relatório', 'relatórios') + ' · última visita ' + fmtData(o.ultima, true) + '</small></div>' + chipSit(o.sit) + '</div>';
+      h += '<div class="vz-vr" onclick="homeAbrirObra(' + j + ')"><div><b>' + escH(o.nome) + '</b><small>' + (o.cliente ? escH(o.cliente) + ' · ' : '') + pluralPt(o.visitas, 'relatório', 'relatórios') + ' · última visita ' + fmtData(o.ultima, true) + '</small></div>'
+        + '<span style="display:flex;align-items:center;gap:8px">' + chipSit(o.sit) + '<button type="button" class="btn btn-r edit-only" style="padding:6px 10px;font-size:12px" onclick="event.stopPropagation();homeNovaVisita(' + j + ')">+ Nova visita</button></span></div>';
     }
   }
   if (rels.length) {
@@ -3782,6 +3810,7 @@ function homeBuscar(q) {
 }
 function homeLimparBusca() { var i = document.getElementById('home-q'); if (i) i.value = ''; homeBuscar(''); }
 function homeAbrirObra(j) { var o = vzBuscaObras[j]; homeLimparBusca(); if (o) filtrarObra(o.nome); }
+function homeNovaVisita(j) { var o = vzBuscaObras[j]; homeLimparBusca(); if (o) abrirNovoRelatorio(o.nome); }
 function homeAbrirRel(id) { homeLimparBusca(); abrirRelatorio(id); }
 
 /* ══ PAINEL ══ */
@@ -3872,7 +3901,7 @@ function renderHome() {
     } else {
       vazio = '<div class="hm-card"><div class="empty"><div class="empty-ttl">Nenhum relatório salvo</div>'
         + '<div class="empty-txt">Crie o primeiro relatório de vistoria técnica ROCONTEC.</div>'
-        + '<button class="btn btn-r edit-only" style="padding:12px 24px" onclick="novoRelatorio()">+ Criar Primeiro Relatório</button></div></div>';
+        + '<button class="btn btn-r edit-only" style="padding:12px 24px" onclick="abrirNovoRelatorio()">+ Criar Primeiro Relatório</button></div></div>';
     }
     el.innerHTML = bannerPendentes() + vazio;
     return;
@@ -4140,12 +4169,271 @@ function renderVisitas() {
 function novoRelatorioObra(obra, cli, tipo) {
   novoRelatorio();
   setTimeout(function() {
-    V('f-obra', obra); V('f-cliente', cli);
+    if (obra) V('f-obra', obra);
+    if (cli) V('f-cliente', cli);
     if (TIPOS_VIST[tipo]) { V('f-tipo', tipo); renderTipoEditor(); }
+    preencherNovoRelatorio(obra);
     atualizarPreview();
     /* Passo 1 da nova visita: conferir o que ficou pendente nas visitas anteriores do mesmo tipo */
     if (G('f-tipo') && pendenciasAConferir().length) abrirTab('pend', document.getElementById('tab-pend'));
   }, 150);
+}
+
+/* ══ NOVO RELATÓRIO: primeiro a obra (existente ou nova), depois o tipo ══ */
+var nrEst = { modo: 'exist', sel: -1, tipo: '', q: '' };
+var nrObras = [];
+
+function normObra(n) { return normBusca(n).replace(/\s+/g, ' ').trim(); }
+/* distância de edição limitada: usada só para achar nomes quase iguais */
+function distEdicao(a, b) {
+  if (Math.abs(a.length - b.length) > 3) return 99;
+  var prev = [], cur, i, j;
+  for (j = 0; j <= b.length; j++) prev[j] = j;
+  for (i = 1; i <= a.length; i++) {
+    cur = [i];
+    for (j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[b.length];
+}
+/* Obra cadastrada com o mesmo nome (ignorando maiúsculas, acentos e espaços) */
+function obraIgual(nome) {
+  var n = normObra(nome), gs = agruparPorObra();
+  if (!n) return null;
+  for (var i = 0; i < gs.length; i++) if (normObra(gs[i].nome) === n) return gs[i];
+  return null;
+}
+/* Obra cadastrada com nome parecido (erro de digitação, nome mais curto/longo) */
+function obraParecida(nome) {
+  var n = normObra(nome), gs = agruparPorObra(), melhor = null, md = 99;
+  if (n.length < 4) return null;
+  for (var i = 0; i < gs.length; i++) {
+    var g = normObra(gs[i].nome);
+    if (!g || g === n) continue;
+    var d = distEdicao(n, g);
+    if (d > 2 && (g.length >= 6 && n.length >= 6) && (g.indexOf(n) >= 0 || n.indexOf(g) >= 0)) d = 2;
+    if (d <= 2 && d < md) { md = d; melhor = gs[i]; }
+  }
+  return melhor;
+}
+function relsOrdenados(rels) {
+  return rels.slice().sort(function(a, b) {
+    var da = dataVisita(a), db = dataVisita(b), ta = da ? da.getTime() : 0, tb = db ? db.getTime() : 0;
+    return ta !== tb ? ta - tb : Number(a.id) - Number(b.id);
+  });
+}
+function hojeISO() {
+  var d = new Date();
+  return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+}
+/* Próximo nº na sequência do relatório mais recente (ex.: ROC-2026-014 → ROC-2026-015); vira o ano se mudou */
+function proximoNumRelatorio() {
+  var base = null;
+  for (var i = 0; i < reports.length; i++) {
+    var n = reports[i].cover && reports[i].cover.num;
+    if (n && /\d+\s*$/.test(n) && (!base || Number(reports[i].id) > Number(base.id))) base = { id: reports[i].id, num: n.trim() };
+  }
+  if (!base) return '';
+  var m = base.num.match(/^(.*?)(\d+)$/), prefixo = m[1], larg = m[2].length;
+  var ano = String(new Date().getFullYear());
+  prefixo = prefixo.replace(/(19|20)\d\d/, function(a) { return a === ano ? a : ano; });
+  var max = 0;
+  for (var k = 0; k < reports.length; k++) {
+    var nn = ((reports[k].cover && reports[k].cover.num) || '').trim();
+    if (nn.indexOf(prefixo) !== 0) continue;
+    var resto = nn.slice(prefixo.length);
+    if (/^\d+$/.test(resto)) max = Math.max(max, parseInt(resto, 10));
+  }
+  var prox = String(max + 1);
+  while (prox.length < larg) prox = '0' + prox;
+  return prefixo + prox;
+}
+/* Preenche a Capa de um relatório novo: hoje, próximo nº, e o que se repete da última visita */
+function preencherNovoRelatorio(obra) {
+  if (!G('f-data')) V('f-data', hojeISO());
+  if (!G('f-num')) V('f-num', proximoNumRelatorio());
+  var daObra = obra ? relsOrdenados(relsDaObra(obra)) : [];
+  var todos = relsOrdenados(reports);
+  var ultObra = daObra[daObra.length - 1], ultGeral = todos[todos.length - 1];
+  var fonte = ultObra || ultGeral;
+  var c = (fonte && fonte.cover) || {};
+  if (ultObra && !G('f-cliente') && c.cliente) V('f-cliente', c.cliente);
+  if (!G('f-emp') && c.empresa) V('f-emp', c.empresa);
+  /* responsável: quem está logado, se o nome dele é conhecido; senão o da última visita */
+  var resp = userNome || c.responsavel || '';
+  if (!G('f-resp') && resp) V('f-resp', resp);
+  if (!G('f-cargo')) {
+    for (var i = todos.length - 1; i >= 0; i--) {
+      var cv = todos[i].cover || {};
+      if (cv.cargo && normObra(cv.responsavel) === normObra(G('f-resp'))) { V('f-cargo', cv.cargo); break; }
+    }
+  }
+  if (ultObra && !G('f-hist')) {
+    var dU = dataVisita(ultObra);
+    V('f-hist', 'Vistorias anteriores nesta obra: ' + daObra.length + '. Última em ' + (dU ? dU.toLocaleDateString('pt-BR') : '—')
+      + (ultObra.cover && ultObra.cover.num ? ' (' + ultObra.cover.num + ')' : '') + '.');
+  }
+}
+
+function abrirNovoRelatorio(obraPre) {
+  if (!podeEditar()) { toast('Seu perfil tem acesso só de visualização', '⚠'); return; }
+  nrObras = resumoObras('todos').sort(function(a, b) { return (a.encerrada - b.encerrada) || (a.dias - b.dias); });
+  if (!nrObras.length) { novoRelatorioObra('', '', null); return; }   /* ainda não há obras: direto para a Capa */
+  nrEst = { modo: 'exist', sel: -1, tipo: '', q: '' };
+  if (obraPre) {
+    for (var i = 0; i < nrObras.length; i++) if (normObra(nrObras[i].nome) === normObra(obraPre)) { nrEst.sel = i; break; }
+  }
+  if (nrEst.sel >= 0) nrEst.tipo = tipoVist(nrObras[nrEst.sel].ultimaRel);
+  document.getElementById('modal-body').innerHTML = '<div class="md-ttl">Novo relatório</div>'
+    + '<p class="md-txt" style="margin-bottom:12px">Para qual obra é esta vistoria?</p>'
+    + '<div class="nr-modo" role="group" aria-label="Obra">'
+    + '<button type="button" id="nr-m-exist" onclick="nrModo(\'exist\')"><b>Obra existente</b><small>Continua o histórico e confere as pendências</small></button>'
+    + '<button type="button" id="nr-m-nova" onclick="nrModo(\'nova\')"><b>+ Nova obra</b><small>Primeiro relatório de um empreendimento</small></button></div>'
+    + '<div id="nr-corpo"></div>'
+    + '<span class="nr-lbl">Tipo da vistoria</span>'
+    + '<div class="nr-tp" role="group" aria-label="Tipo da vistoria">'
+    + '<button type="button" id="nr-t-geral" onclick="nrTipo(\'geral\')">Vistoria geral</button>'
+    + '<button type="button" id="nr-t-instalacoes" onclick="nrTipo(\'instalacoes\')">Vistoria de instalações</button></div>'
+    + '<div class="md-btns"><button class="btn btn-r" id="nr-ok" style="flex:1;padding:13px;font-size:14px;justify-content:center" onclick="nrContinuar()">Continuar</button>'
+    + '<button class="btn btn-o" style="padding:13px 16px" onclick="fecharModal()">Cancelar</button></div>';
+  document.getElementById('modal').style.display = 'flex';
+  nrModo('exist');
+}
+function nrModo(m) {
+  nrEst.modo = m;
+  document.getElementById('nr-m-exist').setAttribute('aria-pressed', String(m === 'exist'));
+  document.getElementById('nr-m-nova').setAttribute('aria-pressed', String(m === 'nova'));
+  var c = document.getElementById('nr-corpo');
+  if (m === 'exist') {
+    c.innerHTML = '<label class="nr-lbl" for="nr-q">Buscar obra</label>'
+      + '<input class="md-inp" id="nr-q" type="search" autocomplete="off" placeholder="Nome da obra ou incorporadora" value="' + escH(nrEst.q) + '" oninput="nrEst.q=this.value;nrRenderLista()"/>'
+      + '<div class="nr-lista" id="nr-lista" role="group" aria-label="Obras cadastradas"></div>';
+    nrRenderLista();
+  } else {
+    c.innerHTML = '<label class="nr-lbl" for="nr-nome">Nome da nova obra</label>'
+      + '<input class="md-inp" id="nr-nome" autocomplete="off" placeholder="Ex: Torre Empresarial Alpha — São Paulo" oninput="nrChecarNome()"/>'
+      + '<div id="nr-aviso"></div>'
+      + '<label class="nr-lbl" for="nr-cli">Incorporadora</label>'
+      + '<input class="md-inp" id="nr-cli" autocomplete="off" placeholder="Ex: Incorporadora Beta S.A."/>';
+  }
+  nrAtualizarBotoes();
+  setTimeout(function() {
+    var f = document.getElementById(m === 'exist' ? 'nr-q' : 'nr-nome');
+    if (f && window.innerWidth > 700) f.focus();   /* no celular não abre o teclado sozinho */
+  }, 80);
+}
+function nrRenderLista() {
+  var el = document.getElementById('nr-lista');
+  if (!el) return;
+  var q = normBusca(nrEst.q).trim(), h = '';
+  for (var i = 0; i < nrObras.length; i++) {
+    var o = nrObras[i];
+    if (q && normBusca(o.nome + ' ' + (o.cliente || '')).indexOf(q) < 0 && i !== nrEst.sel) continue;
+    h += '<button type="button" class="nr-ob" aria-pressed="' + (i === nrEst.sel) + '" onclick="nrEscolher(' + i + ')"><span class="nr-ob-t"><b>' + escH(o.nome) + '</b>'
+      + '<small>' + (o.cliente ? escH(o.cliente) + ' · ' : '') + pluralPt(o.relatorios.length, 'relatório', 'relatórios') + ' · última visita ' + fmtData(o.ultima, true) + '</small></span>'
+      + (o.encerrada ? '<span class="vz-chip">Encerrada</span>' : chipSit(o.sit)) + '</button>';
+  }
+  el.innerHTML = h || '<div class="nr-vazio">Nenhuma obra encontrada. Para cadastrar, escolha <b>+ Nova obra</b>.</div>';
+}
+function nrEscolher(i) {
+  nrEst.sel = i;
+  if (!nrEst.tipo && nrObras[i]) nrEst.tipo = tipoVist(nrObras[i].ultimaRel);
+  nrRenderLista();
+  nrAtualizarBotoes();
+}
+function nrTipo(t) { nrEst.tipo = t; nrAtualizarBotoes(); }
+function nrAtualizarBotoes() {
+  for (var k = 0; k < TIPOS_ORDEM.length; k++) {
+    var b = document.getElementById('nr-t-' + TIPOS_ORDEM[k]);
+    if (b) b.setAttribute('aria-pressed', String(nrEst.tipo === TIPOS_ORDEM[k]));
+  }
+  var ok = document.getElementById('nr-ok');
+  if (!ok) return;
+  var o = nrObras[nrEst.sel];
+  ok.textContent = nrEst.modo === 'exist' ? (o ? 'Continuar em ' + o.nome : 'Continuar') : 'Criar obra e continuar';
+}
+function nrChecarNome() {
+  var av = document.getElementById('nr-aviso'), nome = (document.getElementById('nr-nome') || {}).value || '';
+  if (!av) return;
+  var o = obraIgual(nome), p = o ? null : obraParecida(nome), alvo = o || p;
+  if (!alvo) { av.innerHTML = ''; return; }
+  var idx = -1;
+  for (var i = 0; i < nrObras.length; i++) if (nrObras[i].nome === alvo.nome) { idx = i; break; }
+  av.innerHTML = '<div class="nr-aviso">' + (o ? 'Esta obra já está cadastrada' : 'Existe uma obra com nome parecido') + ': <b>' + escH(alvo.nome) + '</b>'
+    + (alvo.cliente ? ' (' + escH(alvo.cliente) + ')' : '') + '. Usar a obra existente mantém o histórico e as pendências juntos.'
+    + (idx >= 0 ? '<br><button type="button" class="btn btn-o" style="padding:7px 12px" onclick="nrUsarExistente(' + idx + ')">Usar obra existente</button>' : '') + '</div>';
+}
+function nrUsarExistente(i) { nrEst.q = ''; nrModo('exist'); nrEscolher(i); }
+function nrContinuar() {
+  if (!nrEst.tipo) { toast('Escolha o tipo da vistoria', '⚠'); return; }
+  var obra, cli;
+  if (nrEst.modo === 'exist') {
+    var o = nrObras[nrEst.sel];
+    if (!o) { toast('Escolha a obra na lista', '⚠'); return; }
+    obra = o.nome; cli = o.cliente || '';
+  } else {
+    obra = ((document.getElementById('nr-nome') || {}).value || '').replace(/\s+/g, ' ').trim();
+    cli = ((document.getElementById('nr-cli') || {}).value || '').trim();
+    if (!obra) { toast('Informe o nome da obra', '⚠'); return; }
+    var igual = obraIgual(obra);   /* mesmo nome com outra grafia: usa a obra cadastrada */
+    if (igual) { obra = igual.nome; cli = cli || igual.cliente || ''; }
+  }
+  fecharModal();
+  novoRelatorioObra(obra, cli, nrEst.tipo);
+}
+/* Botão "+ Nova visita" no cabeçalho de um relatório aberto */
+function novaVisitaDoEditor() { abrirNovoRelatorio(G('f-obra')); }
+
+/* Faixa no topo da Capa: continuação de obra existente, ou aviso de nome parecido com obra cadastrada */
+function renderBannerObra() {
+  var el = document.getElementById('ed-cont');
+  if (!el) return;
+  var nome = G('f-obra'), h = '', cls = '';
+  if (nome) {
+    var dAtual = meioDia(dataAtualRel()).getTime();
+    var mesmaObra = relsDaObra(nome).filter(function(r) { return r.id !== editId; });
+    var anteriores = mesmaObra.filter(function(r) { var d = dataVisita(r); return !d || meioDia(d).getTime() <= dAtual; });
+    if (anteriores.length) {
+      anteriores = relsOrdenados(anteriores);
+      var ult = anteriores[anteriores.length - 1], dU = dataVisita(ult);
+      var nPend = G('f-tipo') ? pendenciasAConferir().length : 0;
+      h = '<div><b class="k">Continuação de obra existente · ' + (anteriores.length + 1) + 'ª visita</b>'
+        + '<span>Última visita em ' + (dU ? dU.toLocaleDateString('pt-BR') : '—') + (ult.cover && ult.cover.num ? ' (' + escH(ult.cover.num) + ')' : '') + '.'
+        + (nPend ? ' <b>' + pluralPt(nPend, 'pendência aguarda', 'pendências aguardam') + ' conferência.</b>' : (G('f-tipo') ? ' Nenhuma pendência em aberto deste tipo.' : ' Escolha o tipo para ver as pendências a conferir.')) + '</span></div>'
+        + (nPend ? '<button type="button" onclick="abrirTab(\'pend\',document.getElementById(\'tab-pend\'))">Conferir pendências →</button>' : '');
+    } else if (!mesmaObra.length && podeEditar()) {
+      var p = obraParecida(nome);
+      if (p) {
+        cls = ' sim';
+        h = '<div><b class="k">Obra com nome parecido já cadastrada</b><span>Você quis dizer <b>' + escH(p.nome) + '</b>? Com o mesmo nome, o relatório entra no histórico e nas pendências dessa obra.</span></div>'
+          + '<button type="button" onclick="usarNomeObra(' + reports.indexOf(p.relatorios[0]) + ')">Usar este nome</button>';
+      }
+    }
+  }
+  el.className = h ? 'ed-cont' + cls : '';
+  el.innerHTML = h;
+  var bn = document.getElementById('ed-nova');
+  if (bn) bn.style.display = (editId !== null && nome) ? '' : 'none';
+}
+function usarNomeObra(iRel) {
+  var r = reports[iRel];
+  if (!r || !r.cover) return;
+  V('f-obra', r.cover.obra.trim());
+  if (!G('f-cliente') && r.cover.cliente) V('f-cliente', r.cover.cliente);
+  atualizarPreview();
+  if (typeof agendarAutoSave === 'function') agendarAutoSave();
+}
+/* Ao escolher uma obra cadastrada na lista do campo: completa a incorporadora */
+function aoMudarObra() {
+  var o = obraIgual(G('f-obra'));
+  if (o && !G('f-cliente') && o.cliente) { V('f-cliente', o.cliente); atualizarPreview(); }
+}
+function atualizarDatalistObras() {
+  var dl = document.getElementById('dl-obras');
+  if (!dl) return;
+  var gs = agruparPorObra(), h = '';
+  for (var i = 0; i < gs.length; i++) h += '<option value="' + escH(gs[i].nome) + '"></option>';
+  dl.innerHTML = h;
 }
 
 var obEntrou = false;
@@ -4189,6 +4477,8 @@ function obLinhaRel(r) {
     + barraCrit(r) + '</div>' + acoesRel(r) + '</div>';
 }
 
+var obLista = [];
+function obNovaVisita(i) { var o = obLista[i]; if (o) abrirNovoRelatorio(o.nome); }
 function renderObras() {
   var obras = agruparPorObra();
   var el = document.getElementById('obras-body');
@@ -4197,7 +4487,7 @@ function renderObras() {
   if (obras.length === 0) {
     el.innerHTML = '<section class="hm-hero vs-hero"><div><div class="hm-eye"><i></i>Diretório</div><h1 class="hm-ttl">Obras</h1><p class="hm-lead">Crie o primeiro relatório de vistoria para iniciar o diretório de obras.</p></div></section>'
       + '<div class="hm-card"><div class="empty"><div class="empty-ttl">Nenhuma obra</div><div class="empty-txt">Cada obra aparece aqui a partir do primeiro relatório.</div>'
-      + '<button class="btn btn-r edit-only" style="padding:12px 24px" onclick="novoRelatorio()">+ Criar Relatório</button></div></div>';
+      + '<button class="btn btn-r edit-only" style="padding:12px 24px" onclick="abrirNovoRelatorio()">+ Criar Relatório</button></div></div>';
     return;
   }
   /* situação de cadência de cada obra (mesmos critérios do Painel) */
@@ -4206,6 +4496,7 @@ function renderObras() {
 
   var lead = '<b>' + pluralPt(obras.length, 'obra', 'obras') + '</b> e <b>' + pluralPt(reports.length, 'relatório', 'relatórios') + '</b> no diretório, ' + ativas + (ativas === 1 ? ' ativa' : ' ativas') + '.'
     + (atraso ? ' <b class="cr">' + atraso + (atraso === 1 ? ' está' : ' estão') + '</b> há mais de ' + LIMITE_SEM_VISITA_DIAS + ' dias sem visita.' : '');
+  obLista = obras;
   var html = '<section class="hm-hero vs-hero"><div><div class="hm-eye hm-a"><i></i>Diretório</div><h1 class="hm-ttl hm-a" style="--d:40ms">Obras</h1><p class="hm-lead hm-a" style="--d:80ms">' + lead + '</p></div></section>'
     + '<div class="ob-grid hm-a" style="--d:130ms">';
 
@@ -4216,7 +4507,6 @@ function renderObras() {
     var sit = info ? SIT_INFO[info.sit][0] : 'nt', enc = info && info.encerrada;
     var cor = enc ? 'var(--ink3)' : (sit === 'ok' ? 'var(--ok)' : (sit === 'at' ? '#e0a44a' : 'var(--cr)'));
     var w = info ? Math.max(1.5, Math.min(100, info.dias / 120 * 100)) : 0;
-    var nomeJs = escH(ob.nome), cliJs = escH(ob.cliente || '');
 
     var relsH = '';
     for (var j = 0; j < Math.min(OB_RELS_VISIVEIS, rels.length); j++) relsH += obLinhaRel(rels[j]);
@@ -4232,8 +4522,7 @@ function renderObras() {
       + (info ? '<div class="ob-dias"><b>' + info.dias + '<small>d</small></b><span>sem visita</span></div>' : '') + '</header>'
       + (info ? '<div class="ob-reg"><span class="hm-bar"><b style="left:' + (META_CADENCIA_DIAS / 120 * 100) + '%"></b><b style="left:' + (LIMITE_SEM_VISITA_DIAS / 120 * 100) + '%"></b><i style="width:' + w + '%;background:' + cor + '"></i></span></div>' : '')
       + '<div class="ob-st"><div><b>' + rels.length + '</b><span>' + (rels.length === 1 ? 'relatório' : 'relatórios') + '</span></div><div><b>' + tApt + '</b><span>apontamentos</span></div><div><b class="' + (crit ? 'cr' : '') + '">' + crit + '</b><span>graves</span></div></div>'
-      + '<div class="ob-new edit-only"><button class="btn hm-btn" onclick="novoRelatorioObra(\'' + nomeJs + '\',\'' + cliJs + '\',\'geral\')">+ Vistoria geral</button>'
-      + '<button class="btn hm-btn" onclick="novoRelatorioObra(\'' + nomeJs + '\',\'' + cliJs + '\',\'instalacoes\')">+ Instalações</button></div>'
+      + '<div class="ob-new edit-only"><button class="btn btn-r" style="flex:1;justify-content:center;padding:11px 14px" onclick="obNovaVisita(' + i + ')">+ Nova visita nesta obra</button></div>'
       + '<div class="ob-rels">' + relsH + '</div></article>';
   }
   el.innerHTML = html + '</div>';
@@ -4349,7 +4638,7 @@ function renderList() {
     rowsH = '<div class="hm-card"><div class="empty">'
       + '<div class="empty-ttl">' + (reports.length === 0 ? 'Nenhum relatório' : 'Sem resultados') + '</div>'
       + '<div class="empty-txt">' + (reports.length === 0 ? 'Crie o primeiro relatório ROCONTEC.' : 'Nenhum relatório combina com a busca e os filtros.') + '</div>'
-      + (reports.length === 0 ? '<button class="btn btn-r edit-only" style="padding:12px 24px" onclick="novoRelatorio()">+ Criar</button>' : '<button class="btn hm-btn" onclick="searchQ=\'\';filterC=\'all\';filterT=\'todos\';renderListFull()">Limpar filtros</button>')
+      + (reports.length === 0 ? '<button class="btn btn-r edit-only" style="padding:12px 24px" onclick="abrirNovoRelatorio()">+ Criar</button>' : '<button class="btn hm-btn" onclick="searchQ=\'\';filterC=\'all\';filterT=\'todos\';renderListFull()">Limpar filtros</button>')
       + '</div></div>';
   } else {
     var rs = '<div class="rl-head" aria-hidden="true"><span>Data</span><span>Obra</span><span>Apontamentos</span><span></span></div>';
@@ -4392,6 +4681,7 @@ function novoRelatorio() {
   atualizarSumStats();
   aplicarModoEdicaoEditor();
   atualizarBadgePend();
+  atualizarDatalistObras();
 }
 
 function abrirRelatorio(id) {
@@ -4448,6 +4738,8 @@ function abrirRelatorio(id) {
     });
   }
   atualizarBadgePend();
+  atualizarDatalistObras();
+  renderBannerObra();
 }
 
 function voltarLista() { navegar(reports.length ? 'list' : 'home'); }
@@ -4471,6 +4763,7 @@ function atualizarPreview() {
   var edTtl  = document.getElementById('ed-ttl'); if (edTtl) edTtl.textContent = G('f-obra') || 'Novo Relatório';
   renderTipoEditor();
   if (typeof atualizarBadgePend === 'function') atualizarBadgePend();
+  renderBannerObra();
 }
 
 function abrirTab(nome, btn) {
