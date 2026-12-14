@@ -1354,9 +1354,11 @@ function salvarDisciplinasLocal() {
 /* Opções do <select> de disciplina: só as ativas. Se o apontamento já tem
    uma disciplina desativada (ou fora da lista), ela continua aparecendo
    selecionada, com o nome normal, para não perder a informação. */
+/* Disciplinas em ordem alfabética (pt-BR: ignora acentos e maiúsculas) */
+function porNomeDisciplina(a, b) { return a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }); }
+
 function opcoesDisciplina(atual) {
-  var ativas = disciplinas.filter(function(d) { return d.ativo; })
-    .sort(function(a, b) { return (a.ordem - b.ordem) || a.nome.localeCompare(b.nome); });
+  var ativas = disciplinas.filter(function(d) { return d.ativo; }).sort(porNomeDisciplina);
   var h = '<option value=""' + (!atual ? ' selected' : '') + '>Selecione…</option>';
   var achou = false;
   ativas.forEach(function(d) {
@@ -2843,9 +2845,8 @@ function abrirDisciplinas() {
 function renderListaDisciplinas() {
   var el = document.getElementById('disc-lista');
   if (!el) return;
-  var porOrdem = function(a, b) { return (a.ordem - b.ordem) || a.nome.localeCompare(b.nome); };
-  var ativas = disciplinas.filter(function(d) { return d.ativo; }).sort(porOrdem);
-  var inativas = disciplinas.filter(function(d) { return !d.ativo; }).sort(porOrdem);
+  var ativas = disciplinas.filter(function(d) { return d.ativo; }).sort(porNomeDisciplina);
+  var inativas = disciplinas.filter(function(d) { return !d.ativo; }).sort(porNomeDisciplina);
   function linha(d) {
     var idAttr = String(d.id).replace(/'/g, "\\'");
     return '<div style="display:flex;gap:6px;align-items:center;padding:5px 0;border-bottom:1px solid var(--bdr)">'
